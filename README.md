@@ -38,4 +38,4 @@ Yeni örneklerde koşul ihlalinde uygulama sıfırdan farklı çıkış koduyla 
 
 ## Test durumu
 
-Kaynak yapısı ve proje manifestleri kontrol edildi. .NET SDK bulunmayan bulut ortamında derleme ve çalışma testleri gerçekleştirilemedi; test betikleri .NET 8 SDK olan bilgisayarda çalıştırılmalıdır. Bu nedenle henüz yayınlanmış sürüm değildir.
+23 proje GitHub Actions .NET 8 derleme ve çalışma testinden geçti.
