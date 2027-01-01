@@ -2,6 +2,8 @@ name: .NET examples
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,37 +17,4 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Build and run all 23 examples
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -f DesignPatterns.sln ]]; then
-            bash test-examples.sh
-          else
-            unzip -q DesignPatterns.zip -d "$RUNNER_TEMP/design-patterns"
-            cd "$RUNNER_TEMP/design-patterns/DesignPatterns"
-            bash test-examples.sh
-          fi
-  import-tested-source:
-    needs: build-and-run
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Add tested source tree to repository
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -f DesignPatterns.sln ]]; then exit 0; fi
-          unzip -q DesignPatterns.zip -d "$RUNNER_TEMP/import"
-          src="$RUNNER_TEMP/import/DesignPatterns"
-          cp -R "$src/Behavioral Pattern" "$src/Creational Pattern" "$src/Structural Pattern" .
-          cp "$src/DesignPatterns.sln" "$src/.gitignore" "$src/Test-Examples.ps1" "$src/test-examples.sh" .
-          python3 -c 'from pathlib import Path; p=Path("README.md"); s=p.read_text(); p.write_text(s.split("## Test durumu")[0] + "## Test durumu\n\n23 proje GitHub Actions .NET 8 derleme ve çalışma testinden geçti.\n")'
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- 'Behavioral Pattern' 'Creational Pattern' 'Structural Pattern' DesignPatterns.sln .gitignore Test-Examples.ps1 test-examples.sh README.md
-          git commit -m 'Import tested C# design pattern sources'
-          git push origin HEAD:main
+        run: bash test-examples.sh
